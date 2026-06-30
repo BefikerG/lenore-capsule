@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lenore Capsule
+
+A **minimalist fashion e-commerce** experience — curated essentials, clean design, zero clutter.
+
+Built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4. Designed for Ethiopia, priced in ETB, with local payment methods and Telegram-based order confirmation.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| UI Library | React 19 |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS v4 (`@tailwindcss/postcss`) |
+| Fonts | Geist (sans) + Instrument Serif (serif) via `next/font/google` |
+| Images | `next/image` — local JPEGs + remote payment logos |
+| State | React Context + localStorage (cart persistence) |
+| Linting | ESLint 9 with `eslint-config-next` |
+
+## Features
+
+- **Curated product catalog** — 12 pieces across Tops, Bottoms, Outerwear, and Accessories
+- **Product details** — image, description, material, size selector, add-to-cart
+- **Shopping cart** — item list, quantity controls, remove, total, localStorage persistence
+- **Checkout** — order summary with local payment methods (CBE, Abyssinia Bank, Telebirr)
+- **Order fulfilment** — Telegram confirmation to `@imbefiker`
+- **Responsive design** — mobile hamburger menu, sticky navbar with backdrop blur
+- **Brand storytelling** — About page, Hero, Testimonials, Newsletter section
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server (Turbopack) |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+lenore-capsule/
+├── app/                  # Next.js App Router pages
+│   ├── layout.tsx        # Root layout (fonts, Navbar, Footer, CartProvider)
+│   ├── page.tsx          # Homepage (Hero, Featured, Story, Testimonials, Newsletter)
+│   ├── about/            # Brand story
+│   ├── cart/             # Shopping cart
+│   ├── checkout/         # Payment & order confirmation
+│   └── product/[id]/     # Dynamic product detail page
+├── components/           # Reusable UI components
+│   ├── layout/           # Navbar, Footer
+│   ├── Hero.tsx
+│   ├── FeaturedCollection.tsx
+│   ├── ProductCard.tsx
+│   ├── BrandStory.tsx
+│   ├── Testimonials.tsx
+│   └── Newsletter.tsx
+├── context/              # React Context (cart state + localStorage)
+├── data/                 # Static product data (future: MongoDB)
+├── public/images/        # Product photography + hero image
+└── next.config.ts        # Remote patterns for external images
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Admin dashboard
+- [ ] MongoDB integration (replace static data)
+- [ ] Backend order storage
+- [ ] Real payment gateway integration
+- [ ] Order history & user accounts
